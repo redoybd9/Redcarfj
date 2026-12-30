@@ -1,999 +1,395 @@
+
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Production Management</title>
-
+<title>QC Inspection Report</title>
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,"Noto Sans Bengali",sans-serif;
-}
-
-body{
-    background:#f3f5f7;
-    color:#202938;
-    padding:15px;
-}
-
-.container{
-    max-width:1100px;
-    margin:auto;
-}
-
-header{
-    background:linear-gradient(135deg,#172d27,#315c4b);
-    color:white;
-    padding:25px;
-    border-radius:18px;
-    margin-bottom:20px;
-    box-shadow:0 5px 20px #0002;
-}
-
-header h1{
-    font-size:25px;
-    margin-bottom:8px;
-}
-
-header p{
-    color:#d5e8dc;
-    font-size:14px;
-}
-
-.card{
-    background:white;
-    padding:20px;
-    border-radius:15px;
-    margin-bottom:18px;
-    box-shadow:0 3px 15px #0000000c;
-}
-
-h2{
-    font-size:19px;
-    margin-bottom:15px;
-}
-
-.tabs{
-    display:flex;
-    gap:10px;
-    margin-bottom:18px;
-}
-
-.tab{
-    flex:1;
-    border:none;
-    padding:13px;
-    border-radius:10px;
-    background:#e9ecef;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.tab.active{
-    background:#245b43;
-    color:white;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:12px;
-}
-
-.stat{
-    padding:17px;
-    border-radius:12px;
-    background:#f1f7f3;
-    border:1px solid #e0eee5;
-}
-
-.stat small{
-    color:#64748b;
-    display:block;
-    margin-bottom:8px;
-}
-
-.stat h3{
-    font-size:23px;
-    color:#245b43;
-}
-
-input,select{
-    width:100%;
-    padding:13px;
-    border:1px solid #d8dee5;
-    border-radius:9px;
-    font-size:15px;
-    outline:none;
-    background:white;
-}
-
-input:focus,select:focus{
-    border-color:#28744f;
-}
-
-label{
-    display:block;
-    font-size:14px;
-    font-weight:bold;
-    margin-bottom:7px;
-}
-
-.form-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:15px;
-}
-
-.field{
-    margin-bottom:15px;
-}
-
-button{
-    cursor:pointer;
-}
-
-.primary{
-    background:#245b43;
-    color:white;
-    border:none;
-    padding:14px;
-    width:100%;
-    border-radius:9px;
-    font-size:16px;
-    font-weight:bold;
-}
-
-.primary:hover{
-    background:#17442f;
-}
-
-.table-wrap{
-    overflow-x:auto;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-    min-width:600px;
-}
-
-th,td{
-    padding:13px 10px;
-    text-align:left;
-    border-bottom:1px solid #edf0f2;
-    font-size:14px;
-}
-
-th{
-    background:#f5f7f8;
-    color:#475569;
-}
-
-.badge{
-    padding:5px 9px;
-    background:#e5f4e9;
-    color:#217044;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:bold;
-}
-
-.delete{
-    background:#fee2e2;
-    color:#b91c1c;
-    border:none;
-    padding:7px 10px;
-    border-radius:7px;
-}
-
-.secondary{
-    border:1px solid #245b43;
-    background:white;
-    color:#245b43;
-    padding:10px 14px;
-    border-radius:8px;
-    font-weight:bold;
-}
-
-.actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-}
-
-.actions button{
-    flex:1;
-    min-width:130px;
-}
-
-.part-row{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:10px;
-    padding:13px 0;
-    border-bottom:1px solid #eee;
-    align-items:center;
-}
-
-.part-row strong{
-    font-size:14px;
-}
-
-.part-row span{
-    font-size:13px;
-    color:#64748b;
-}
-
-.progress{
-    height:7px;
-    background:#e5e7eb;
-    border-radius:10px;
-    overflow:hidden;
-    margin-top:7px;
-}
-
-.progress div{
-    height:100%;
-    background:#26965b;
-}
-
-.empty{
-    text-align:center;
-    padding:25px;
-    color:#94a3b8;
-}
-
-footer{
-    text-align:center;
-    padding:20px;
-    color:#94a3b8;
-    font-size:13px;
-}
-
-@media(max-width:650px){
-    .grid{
-        grid-template-columns:1fr;
-    }
-
-    .form-grid{
-        grid-template-columns:1fr;
-        gap:0;
-    }
-
-    header h1{
-        font-size:21px;
-    }
-
-    .part-row{
-        grid-template-columns:1fr 1fr;
-    }
-
-    .part-row .part-progress{
-        grid-column:1/-1;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f8;font-family:Arial;color:#243044}
+header{background:#075b3b;color:white;text-align:center;padding:22px}
+header h2{margin:0 0 7px}
+.container{max-width:1000px;margin:20px auto;padding:12px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 12px #0001}
+h3{color:#075b3b;border-bottom:1px solid #ddd;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd3dc;border-radius:7px;font-size:14px}
+textarea{min-height:75px}
+.full{grid-column:1/-1}
+button{padding:11px 16px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
+.primary{background:#075b3b;color:white}
+.secondary{background:#e6ebf0;color:#263445}
+.danger{background:#d83232;color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:white;padding:15px;text-align:center;border-radius:9px}
+.stat strong{display:block;font-size:23px;margin-top:7px}
+.green{color:green}.red{color:red}.orange{color:#d88900}
+.signature{border:1px dashed #888;border-radius:8px;overflow:hidden}
+canvas{width:100%;height:130px;display:block;touch-action:none}
+.sig-tools{text-align:right;background:#f5f5f5;padding:5px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:13px}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#eaf3ee;color:#075b3b}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media print{.no-print,button{display:none!important}.container{max-width:100%}.card{box-shadow:none}}
 </style>
 </head>
-
 <body>
+
+<header>
+<h2>FACTORY QC INSPECTION</h2>
+<p>Quality Control Management System</p>
+</header>
 
 <div class="container">
 
-<header>
-    <h1>📊 Production Management</h1>
-    <p>Daily Production Tracking & Management System</p>
-</header>
-
-<!-- COLOR TABS -->
-<div class="card">
-    <h2>কালার নির্বাচন করুন</h2>
-
-    <div class="tabs">
-        <button class="tab active" id="oliveTab"
-        onclick="selectColor('Olive')">🟢 Olive</button>
-
-        <button class="tab" id="tanTab"
-        onclick="selectColor('Tan')">🟤 Tan</button>
-    </div>
-
-    <div class="grid">
-
-        <div class="stat">
-            <small>মোট Target</small>
-            <h3 id="totalTarget">0</h3>
-        </div>
-
-        <div class="stat">
-            <small>মোট Production</small>
-            <h3 id="totalProduction">0</h3>
-        </div>
-
-        <div class="stat">
-            <small>বাকি Production</small>
-            <h3 id="totalPending">0</h3>
-        </div>
-
-    </div>
+<div class="stats">
+<div class="stat">Total Checked<strong id="total">0</strong></div>
+<div class="stat">OK Quantity<strong class="green" id="okTotal">0</strong></div>
+<div class="stat">Reject Quantity<strong class="red" id="rejectTotal">0</strong></div>
+<div class="stat">Repair Quantity<strong class="orange" id="repairTotal">0</strong></div>
 </div>
 
-<!-- PART SUMMARY -->
 <div class="card">
-    <h2>📦 পার্ট অনুযায়ী উৎপাদনের হিসাব</h2>
-    <div id="partSummary"></div>
+<h3>QC Inspection Report</h3>
+
+<form id="qcForm">
+<div class="grid">
+
+<div>
+<label>Inspection Date</label>
+<input type="date" id="date" required>
 </div>
 
-<!-- ADD PRODUCTION -->
-<div class="card">
-
-    <h2>➕ নতুন Production যোগ করুন</h2>
-
-    <div class="form-grid">
-
-        <div class="field">
-            <label>তারিখ</label>
-            <input type="date" id="date">
-        </div>
-
-        <div class="field">
-            <label>কালার</label>
-            <select id="color">
-                <option value="Olive">Olive</option>
-                <option value="Tan">Tan</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label>পার্ট নির্বাচন</label>
-            <select id="part">
-                <option value="Backpart">Backpart</option>
-                <option value="Front zipar part">Front zipar part</option>
-                <option value="R">R</option>
-                <option value="L">L</option>
-                <option value="Top part">Top part</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label>Production Quantity</label>
-            <input type="number" id="quantity"
-            placeholder="পরিমাণ লিখুন" min="1">
-        </div>
-
-    </div>
-
-    <button class="primary" onclick="addProduction()">
-        + Production যোগ করুন
-    </button>
-
+<div>
+<label>Report ID</label>
+<input id="reportId" placeholder="QC-001" required>
 </div>
 
-<!-- TARGET SETTINGS -->
-<div class="card">
-
-    <h2>🎯 Target সেটিংস</h2>
-
-    <p style="color:#64748b;font-size:13px;margin-bottom:15px">
-        প্রতিটি পার্টের Target পরিবর্তন করতে পারবেন।
-    </p>
-
-    <div id="targetSettings"></div>
-
-    <button class="primary" onclick="saveTargets()">
-        Target Save করুন
-    </button>
-
+<div>
+<label>Article Number</label>
+<input id="article" placeholder="Article Number" required>
 </div>
 
-<!-- HISTORY -->
-<div class="card">
-
-    <h2>📋 Production History</h2>
-
-    <div class="field">
-        <label>কালার অনুযায়ী ফিল্টার</label>
-        <select id="historyFilter" onchange="renderHistory()">
-            <option value="All">সব কালার</option>
-            <option value="Olive">Olive</option>
-            <option value="Tan">Tan</option>
-        </select>
-    </div>
-
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>তারিখ</th>
-                    <th>কালার</th>
-                    <th>পার্ট</th>
-                    <th>পরিমাণ</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody id="historyBody"></tbody>
-        </table>
-    </div>
-
+<div>
+<label>Section</label>
+<select id="section">
+<option>Glue</option>
+<option>Input</option>
+<option>Output</option>
+<option>Preparation</option>
+<option>Stitching</option>
+<option>Finishing</option>
+</select>
 </div>
 
-<!-- REPORT AND BACKUP -->
-<div class="card">
+<div>
+<label>Product Name</label>
+<input id="item" placeholder="Bag / Product Name">
+</div>
 
-    <h2>📁 রিপোর্ট ও ডেটা ব্যাকআপ</h2>
+<div>
+<label>Batch Number</label>
+<input id="batch" placeholder="Batch Number">
+</div>
 
-    <div class="actions">
+<div>
+<label>OK Quantity</label>
+<input type="number" id="ok" min="0" value="0" required>
+</div>
 
-        <button class="secondary" onclick="downloadCSV()">
-            📥 Excel/CSV Report
-        </button>
+<div>
+<label>Reject Quantity</label>
+<input type="number" id="reject" min="0" value="0" required>
+</div>
 
-        <button class="secondary" onclick="backupData()">
-            💾 Backup
-        </button>
+<div>
+<label>Repair Quantity</label>
+<input type="number" id="repair" min="0" value="0" required>
+</div>
 
-        <button class="secondary" onclick="document.getElementById('restoreFile').click()">
-            📂 Restore
-        </button>
+<div>
+<label>Total Checked</label>
+<input id="checked" readonly value="0">
+</div>
 
-        <input type="file" id="restoreFile"
-        accept=".json" style="display:none"
-        onchange="restoreData(event)">
+<div class="full">
+<label>Defect Category</label>
+<select id="defect">
+<option>No Defect</option>
+<option>Glue Problem</option>
+<option>Stitching Problem</option>
+<option>Wrong Size</option>
+<option>Color Problem</option>
+<option>Material Damage</option>
+<option>Printing Problem</option>
+<option>Accessories Problem</option>
+<option>Other</option>
+</select>
+</div>
 
-    </div>
+<div class="full">
+<label>Defect Details / Remarks</label>
+<textarea id="remarks" placeholder="Write defect details..."></textarea>
+</div>
+
+<div>
+<label>QC Inspector Name</label>
+<input id="inspector" required placeholder="Inspector Name">
+</div>
+
+<div>
+<label>Inspector Employee ID</label>
+<input id="inspectorId" placeholder="Employee ID">
+</div>
+
+<div class="full">
+<label>QC Inspector Signature</label>
+<div class="signature">
+<canvas id="qcCanvas"></canvas>
+<div class="sig-tools">
+<button type="button" class="secondary" onclick="clearSig('qcCanvas')">Clear</button>
+</div>
+</div>
+</div>
+
+<div>
+<label>Supervisor Name</label>
+<input id="supervisor" placeholder="Supervisor Name">
+</div>
+
+<div>
+<label>Supervisor Approval</label>
+<select id="approval">
+<option>Pending</option>
+<option>Approved</option>
+<option>Rejected</option>
+</select>
+</div>
+
+<div class="full">
+<label>Supervisor Signature</label>
+<div class="signature">
+<canvas id="superCanvas"></canvas>
+<div class="sig-tools">
+<button type="button" class="secondary" onclick="clearSig('superCanvas')">Clear</button>
+</div>
+</div>
+</div>
 
 </div>
 
-<footer>
-    Production Management System • All Data Saved Automatically
-</footer>
+<br>
+<button type="submit" class="primary">SAVE REPORT</button>
+<button type="reset" class="secondary" onclick="setTimeout(resetSigs,0)">RESET</button>
+<button type="button" class="secondary" onclick="window.print()">PRINT / PDF</button>
+</form>
+</div>
+
+<div class="card">
+<h3>QC Report History</h3>
+<div class="no-print">
+<input id="search" placeholder="Search report..." oninput="showReports()">
+<br><br>
+<button class="primary" onclick="exportCSV()">EXPORT CSV</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Date</th><th>Report ID</th><th>Article</th>
+<th>Inspector</th><th>Total</th><th>OK</th>
+<th>Reject</th><th>Repair</th><th>Approval</th><th>Action</th>
+</tr>
+</thead>
+<tbody id="reportList"></tbody>
+</table>
+</div>
+</div>
 
 </div>
 
 <script>
+const $=id=>document.getElementById(id);
+let reports=JSON.parse(localStorage.getItem("qcReports")||"[]");
 
-// ===============================
-// BASIC SETTINGS
-// ===============================
+$("date").value=new Date().toISOString().slice(0,10);
 
-const parts = [
-    "Backpart",
-    "Front zipar part",
-    "R",
-    "L",
-    "Top part"
-];
-
-const defaultTargets = {
-    Olive:{
-        "Backpart":13635,
-        "Front zipar part":13980,
-        "R":14700,
-        "L":15172,
-        "Top part":15855
-    },
-
-    Tan:{
-        "Backpart":21693,
-        "Front zipar part":21185,
-        "R":21590,
-        "L":21130,
-        "Top part":21131
-    }
-};
-
-let currentColor = "Olive";
-
-let entries = JSON.parse(
-    localStorage.getItem("productionEntries") || "[]"
-);
-
-let targets = JSON.parse(
-    localStorage.getItem("productionTargets") || "null"
-);
-
-if(!targets){
-    targets = JSON.parse(JSON.stringify(defaultTargets));
+function makeCanvas(id){
+ const c=$(id),ctx=c.getContext("2d");
+ let drawing=false,ink=false;
+ function resize(){
+  const old=ink?c.toDataURL():null;
+  const width=c.clientWidth,ratio=window.devicePixelRatio||1;
+  c.width=width*ratio;c.height=130*ratio;
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.lineWidth=2;ctx.lineCap="round";ctx.strokeStyle="#152238";
+  if(old){let im=new Image();im.onload=()=>ctx.drawImage(im,0,0,width,130);im.src=old}
+ }
+ resize();
+ window.addEventListener("resize",resize);
+ function pos(e){let r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+ c.addEventListener("pointerdown",e=>{
+  drawing=true;c.setPointerCapture(e.pointerId);
+  let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ink=true;
+ });
+ c.addEventListener("pointermove",e=>{
+  if(!drawing)return;
+  let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();
+ });
+ c.addEventListener("pointerup",()=>drawing=false);
+ c.addEventListener("pointercancel",()=>drawing=false);
+ return {
+  get:()=>ink?c.toDataURL("image/png"):"",
+  clear:()=>{ctx.clearRect(0,0,c.width,c.height);ink=false}
+ };
 }
 
-// ===============================
-// SAVE DATA
-// ===============================
+const qc=makeCanvas("qcCanvas");
+const sup=makeCanvas("superCanvas");
 
-function saveData(){
-
-    localStorage.setItem(
-        "productionEntries",
-        JSON.stringify(entries)
-    );
-
-    localStorage.setItem(
-        "productionTargets",
-        JSON.stringify(targets)
-    );
-
+function clearSig(id){
+ (id==="qcCanvas"?qc:sup).clear();
 }
+function resetSigs(){qc.clear();sup.clear()}
 
-// ===============================
-// SELECT COLOR
-// ===============================
-
-function selectColor(color){
-
-    currentColor = color;
-
-    document.getElementById("oliveTab")
-    .classList.toggle("active",color==="Olive");
-
-    document.getElementById("tanTab")
-    .classList.toggle("active",color==="Tan");
-
-    document.getElementById("color").value=color;
-
-    renderAll();
-
+function calculate(){
+ let a=Number($("ok").value)||0;
+ let b=Number($("reject").value)||0;
+ let c=Number($("repair").value)||0;
+ $("checked").value=a+b+c;
 }
+["ok","reject","repair"].forEach(id=>$(id).addEventListener("input",calculate));
 
-// ===============================
-// GET PRODUCTION
-// ===============================
+$("qcForm").addEventListener("submit",e=>{
+ e.preventDefault();
 
-function getMade(color,part){
+ let ok=Number($("ok").value);
+ let reject=Number($("reject").value);
+ let repair=Number($("repair").value);
 
-    return entries
-    .filter(item =>
-        item.color === color &&
-        item.part === part
-    )
-    .reduce((sum,item)=>sum+Number(item.quantity),0);
+ if([ok,reject,repair].some(n=>!Number.isFinite(n)||n<0)){
+  alert("Please enter valid quantities.");return;
+ }
+ if(!qc.get()){
+  alert("QC Inspector signature is required.");return;
+ }
+ if($("approval").value==="Approved"&&!sup.get()){
+  alert("Supervisor signature is required for approval.");return;
+ }
 
+ let r={
+  date:$("date").value,
+  reportId:$("reportId").value.trim(),
+  article:$("article").value.trim(),
+  section:$("section").value,
+  item:$("item").value,
+  batch:$("batch").value,
+  ok,reject,repair,total:ok+reject+repair,
+  defect:$("defect").value,
+  remarks:$("remarks").value,
+  inspector:$("inspector").value.trim(),
+  inspectorId:$("inspectorId").value,
+  qcSignature:qc.get(),
+  supervisor:$("supervisor").value,
+  approval:$("approval").value,
+  supervisorSignature:sup.get()
+ };
+
+ if(reports.some(x=>x.reportId===r.reportId)){
+  alert("Report ID already exists.");return;
+ }
+ reports.unshift(r);
+ save();
+ $("qcForm").reset();
+ $("date").value=new Date().toISOString().slice(0,10);
+ $("checked").value=0;
+ resetSigs();
+ alert("Report saved successfully!");
+});
+
+function save(){
+ localStorage.setItem("qcReports",JSON.stringify(reports));
+ showReports();updateStats();
 }
-
-// ===============================
-// ADD PRODUCTION
-// ===============================
-
-function addProduction(){
-
-    const date = document.getElementById("date").value;
-    const color = document.getElementById("color").value;
-    const part = document.getElementById("part").value;
-
-    const quantity = Number(
-        document.getElementById("quantity").value
-    );
-
-    if(!date){
-        alert("তারিখ নির্বাচন করুন");
-        return;
-    }
-
-    if(!quantity || quantity <= 0){
-        alert("সঠিক Production Quantity লিখুন");
-        return;
-    }
-
-    const entry = {
-        id:Date.now() + Math.random(),
-        date:date,
-        color:color,
-        part:part,
-        quantity:quantity
-    };
-
-    entries.push(entry);
-
-    // সব ডেটা সেভ হবে
-    saveData();
-
-    // নির্বাচিত কালারের হিসাব দেখাবে
-    selectColor(color);
-
-    document.getElementById("quantity").value="";
-
-    alert("Production সফলভাবে যোগ হয়েছে!");
-
+function updateStats(){
+ const sum=k=>reports.reduce((a,r)=>a+Number(r[k]||0),0);
+ $("total").textContent=sum("total");
+ $("okTotal").textContent=sum("ok");
+ $("rejectTotal").textContent=sum("reject");
+ $("repairTotal").textContent=sum("repair");
 }
-
-// ===============================
-// TOTAL SUMMARY
-// ===============================
-
-function renderSummary(){
-
-    let totalTarget = 0;
-    let totalProduction = 0;
-
-    parts.forEach(part=>{
-
-        const target = Number(
-            targets[currentColor][part] || 0
-        );
-
-        const made = getMade(currentColor,part);
-
-        totalTarget += target;
-        totalProduction += made;
-
-    });
-
-    document.getElementById("totalTarget")
-    .innerText=totalTarget.toLocaleString();
-
-    document.getElementById("totalProduction")
-    .innerText=totalProduction.toLocaleString();
-
-    document.getElementById("totalPending")
-    .innerText=Math.max(0,totalTarget-totalProduction)
-    .toLocaleString();
-
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-
-// ===============================
-// PART SUMMARY
-// ===============================
-
-function renderPartSummary(){
-
-    let html="";
-
-    parts.forEach(part=>{
-
-        const target=Number(
-            targets[currentColor][part] || 0
-        );
-
-        const made=getMade(currentColor,part);
-
-        const pending=Math.max(0,target-made);
-
-        const percent=target>0
-        ? Math.min(100,(made/target)*100)
-        : 0;
-
-        html+=`
-
-        <div class="part-row">
-
-            <div>
-                <strong>${part}</strong>
-                <div class="part-progress">
-                    <div class="progress">
-                        <div style="width:${percent}%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <span>Production</span>
-                <br>
-                <strong>${made.toLocaleString()}</strong>
-            </div>
-
-            <div>
-                <span>Target / Pending</span>
-                <br>
-                <strong>${target.toLocaleString()}</strong>
-                <br>
-                <span>বাকি: ${pending.toLocaleString()}</span>
-            </div>
-
-        </div>
-
-        `;
-
-    });
-
-    document.getElementById("partSummary").innerHTML=html;
-
+function showReports(){
+ let q=$("search").value.toLowerCase();
+ let data=reports.filter(r=>
+ [r.reportId,r.article,r.inspector].join(" ").toLowerCase().includes(q)
+ );
+ $("reportList").innerHTML=data.map(r=>`
+ <tr>
+ <td>${esc(r.date)}</td>
+ <td>${esc(r.reportId)}</td>
+ <td>${esc(r.article)}</td>
+ <td>${esc(r.inspector)}</td>
+ <td>${r.total}</td><td>${r.ok}</td>
+ <td>${r.reject}</td><td>${r.repair}</td>
+ <td>${esc(r.approval)}</td>
+ <td class="no-print">
+ <button class="secondary" onclick="viewReport('${encodeURIComponent(r.reportId)}')">View</button>
+ <button class="danger" onclick="deleteReport('${encodeURIComponent(r.reportId)}')">Delete</button>
+ </td>
+ </tr>`).join("");
 }
-
-// ===============================
-// TARGET SETTINGS
-// ===============================
-
-function renderTargetSettings(){
-
-    let html="";
-
-    parts.forEach(part=>{
-
-        html+=`
-
-        <div class="field">
-
-            <label>${part} Target</label>
-
-            <input
-                type="number"
-                min="0"
-                id="target_${part}"
-                value="${targets[currentColor][part]}"
-            >
-
-        </div>
-
-        `;
-
-    });
-
-    document.getElementById("targetSettings").innerHTML=html;
-
+function viewReport(id){
+ let r=reports.find(x=>x.reportId===decodeURIComponent(id));
+ if(!r)return;
+ let w=window.open("","_blank");
+ if(!w){alert("Allow pop-ups to view report.");return}
+ const signature=s=>s?`<img src="${s}" width="220">`:"Not signed";
+ w.document.write(`
+ <html><head><title>QC Report</title>
+ <style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}td{border:1px solid #aaa;padding:9px}</style>
+ </head><body>
+ <h2>QC INSPECTION REPORT</h2>
+ <table>
+ ${[
+ ["Date",r.date],["Report ID",r.reportId],["Article",r.article],
+ ["Section",r.section],["Item",r.item],["Batch",r.batch],
+ ["Total Checked",r.total],["OK Quantity",r.ok],
+ ["Reject Quantity",r.reject],["Repair Quantity",r.repair],
+ ["Defect Category",r.defect],["Remarks",r.remarks],
+ ["Inspector",r.inspector],["Supervisor",r.supervisor],
+ ["Approval",r.approval]
+ ].map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}
+ </table>
+ <h3>QC Inspector Signature</h3>${signature(r.qcSignature)}
+ <h3>Supervisor Signature</h3>${signature(r.supervisorSignature)}
+ <script>window.onload=()=>window.print();<\/script>
+ </body></html>`);
+ w.document.close();
 }
-
-// ===============================
-// SAVE TARGETS
-// ===============================
-
-function saveTargets(){
-
-    parts.forEach(part=>{
-
-        const value=Number(
-            document.getElementById("target_"+part).value
-        );
-
-        if(value < 0 || !Number.isFinite(value)){
-            alert("সঠিক Target লিখুন");
-            return;
-        }
-
-        targets[currentColor][part]=value;
-
-    });
-
-    saveData();
-
-    renderAll();
-
-    alert("Target সফলভাবে Save হয়েছে!");
-
+function deleteReport(id){
+ id=decodeURIComponent(id);
+ if(!confirm("Delete this report?"))return;
+ reports=reports.filter(r=>r.reportId!==id);save();
 }
-
-// ===============================
-// HISTORY
-// ===============================
-
-function renderHistory(){
-
-    const filter=document.getElementById("historyFilter").value;
-
-    let filtered=entries.filter(item=>
-        filter==="All" || item.color===filter
-    );
-
-    filtered.sort((a,b)=>
-        b.date.localeCompare(a.date)
-    );
-
-    let html="";
-
-    if(filtered.length===0){
-
-        html=`
-        <tr>
-            <td colspan="5" class="empty">
-                এখনো কোনো Production Entry নেই
-            </td>
-        </tr>
-        `;
-
-    }else{
-
-        filtered.forEach(item=>{
-
-            html+=`
-
-            <tr>
-
-                <td>${item.date}</td>
-
-                <td>
-                    <span class="badge">${item.color}</span>
-                </td>
-
-                <td>${item.part}</td>
-
-                <td>
-                    <strong>${Number(item.quantity).toLocaleString()}</strong>
-                </td>
-
-                <td>
-                    <button class="delete"
-                    onclick="deleteEntry('${item.id}')">
-                        Delete
-                    </button>
-                </td>
-
-            </tr>
-
-            `;
-
-        });
-
-    }
-
-    document.getElementById("historyBody").innerHTML=html;
-
+function exportCSV(){
+ let head=["Date","Report ID","Article","Section","Item","Total","OK","Reject","Repair","Defect","Inspector","Supervisor","Approval"];
+ let rows=reports.map(r=>[r.date,r.reportId,r.article,r.section,r.item,r.total,r.ok,r.reject,r.repair,r.defect,r.inspector,r.supervisor,r.approval]);
+ let csv=[head,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ let blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="QC_Inspection_Report.csv";a.click();
+ URL.revokeObjectURL(a.href);
 }
-
-// ===============================
-// DELETE ENTRY
-// ===============================
-
-function deleteEntry(id){
-
-    if(!confirm("এই Production Entry মুছে ফেলতে চান?")){
-        return;
-    }
-
-    entries=entries.filter(item=>
-        String(item.id)!==String(id)
-    );
-
-    saveData();
-
-    renderAll();
-
-}
-
-// ===============================
-// DOWNLOAD CSV
-// ===============================
-
-function downloadCSV(){
-
-    let csv="\uFEFFDate,Color,Part,Quantity\n";
-
-    entries.forEach(item=>{
-
-        csv+=`${item.date},${item.color},"${item.part}",${item.quantity}\n`;
-
-    });
-
-    const blob=new Blob([csv],{
-        type:"text/csv;charset=utf-8;"
-    });
-
-    const url=URL.createObjectURL(blob);
-
-    const a=document.createElement("a");
-
-    a.href=url;
-    a.download="production-report.csv";
-    a.click();
-
-    URL.revokeObjectURL(url);
-
-}
-
-// ===============================
-// BACKUP DATA
-// ===============================
-
-function backupData(){
-
-    const data={
-        entries:entries,
-        targets:targets
-    };
-
-    const blob=new Blob(
-        [JSON.stringify(data,null,2)],
-        {type:"application/json"}
-    );
-
-    const url=URL.createObjectURL(blob);
-
-    const a=document.createElement("a");
-
-    a.href=url;
-    a.download="production-backup.json";
-    a.click();
-
-    URL.revokeObjectURL(url);
-
-}
-
-// ===============================
-// RESTORE DATA
-// ===============================
-
-function restoreData(event){
-
-    const file=event.target.files[0];
-
-    if(!file)return;
-
-    const reader=new FileReader();
-
-    reader.onload=function(e){
-
-        try{
-
-            const data=JSON.parse(e.target.result);
-
-            if(!Array.isArray(data.entries) ||
-               !data.targets ||
-               !data.targets.Olive ||
-               !data.targets.Tan){
-                throw new Error("Invalid backup");
-            }
-
-            entries=data.entries;
-
-            targets=data.targets;
-
-            saveData();
-
-            renderAll();
-
-            alert("Backup সফলভাবে Restore হয়েছে!");
-
-        }catch(error){
-
-            alert("ভুল Backup File!");
-
-        }
-
-        event.target.value="";
-
-    };
-
-    reader.readAsText(file);
-
-}
-
-// ===============================
-// RENDER EVERYTHING
-// ===============================
-
-function renderAll(){
-
-    renderSummary();
-
-    renderPartSummary();
-
-    renderTargetSettings();
-
-    renderHistory();
-
-}
-
-// ===============================
-// INITIALIZE
-// ===============================
-
-function getLocalDate(){
-
-    const now=new Date();
-
-    const year=now.getFullYear();
-
-    const month=String(now.getMonth()+1).padStart(2,"0");
-
-    const day=String(now.getDate()).padStart(2,"0");
-
-    return `${year}-${month}-${day}`;
-
-}
-
-document.getElementById("date").value=getLocalDate();
-
-document.getElementById("color").addEventListener(
-    "change",function(){
-        currentColor=this.value;
-        selectColor(currentColor);
-    }
-);
-
-renderAll();
-
+showReports();updateStats();
 </script>
-
 </body>
 </html>
